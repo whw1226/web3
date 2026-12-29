@@ -90,16 +90,22 @@ Built-in `--network` (`WEB3_NETWORK`) presets:
 - `base`, `base-sepolia`, `arbitrum`, `optimism`, `polygon`, `bsc`, `avalanche`
 
 ```sh
-# Local development node
-web3 start
+# Start the local node in a separate terminal with `web3 start`.
+# In the client terminal, clear any custom URL before using a preset.
+unset WEB3_RPC_URL
 export WEB3_NETWORK=localhost
 
-# Built-in network preset
+# Switch to the built-in Base preset
 export WEB3_NETWORK=base
+web3 id
 
-# Or any custom HTTP(S) / WS(S) RPC endpoint
-export WEB3_RPC_URL=https://eth-mainnet.g.alchemy.com/v2/YOUR_KEY
+# Switch to a custom Base endpoint instead of a preset
+unset WEB3_NETWORK
+export WEB3_RPC_URL=https://mainnet.base.org
+web3 id
 ```
+
+`WEB3_NETWORK` and `WEB3_RPC_URL` are mutually exclusive. Both Base examples should print chain ID `8453` (`84532` is Base Sepolia). The [public Base endpoint](https://docs.base.org/base-chain/quickstart/connecting-to-base) is rate limited. For a replacement, compare the `chain` and `historicalData` columns in [the Base API list](https://github.com/Chain-Love/chain-love/blob/main/listings/specific-networks/base/apis.csv) on [Chain.Love](https://www.chain.love/) before running a historical query.
 
 ### 2. Set Private Key (optional — only needed for signing/writing)
 
